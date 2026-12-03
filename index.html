@@ -156,6 +156,12 @@ html.gross .assess select.ptsel{width:92px;font-size:17px;min-height:44px}
 .trend.up{color:var(--pp)} .trend.down{color:var(--m)}
 .ov input.override{width:60px;text-align:center;font-family:var(--mono);font-weight:700;padding:4px}
 .ov input.bem{width:200px}
+/* Zusatzleistung anlegen */
+.zwahl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;margin:2px 0} .zwahl .lbl{width:100%;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.zwahl button.small{min-height:34px}
+/* Namen in der Mitarbeitstabelle öffnen die Kindseite */
+.grid .namebtn{background:none;border:0;padding:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:3px}
+table.eintraege td{white-space:nowrap} table.eintraege td:last-child{white-space:normal;min-width:140px}
 /* Notenspalten: Auswahl 1+ bis 6 in sechs Zeilen */
 .notengrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%} .notengrid button{min-height:40px;font-family:var(--mono);font-weight:700;font-size:16px;padding:4px}
 td.cell.ncol{font-family:var(--mono);font-weight:700} th.lh.ncol .lesson-head .kind{text-decoration:underline dotted}
@@ -479,7 +485,7 @@ html.gross h2{font-size:20px} html.gross h3{font-size:14px}
   <h2>Bedienung in Kürze</h2>
   <p><b>Start</b> zeigt offene Stunden, Nachschreiber und die Ampel je Kurs. <b>Unterricht</b> (Mitarbeit): Stempel wählen und Kind antippen (Tabelle) oder im Sitzplan Gesten auf der Kachel: voreingestellt nach oben ++, nach unten ––, nach links +, nach rechts –, antippen ○, lange drücken F; dieselbe Geste noch einmal löscht. Belegung je Gerät unter Einstellungen → Gesten. „Sitzplan“ zeigt die Klasse als Tische, „Sitzplan bearbeiten“ lässt Kacheln verschieben. Stunden anlegen mit „+ Stunde“ oder „Stunden nachtragen“; abends über Start durchsehen und abschließen. Stunde abschließen geht überall: im Sitzplan mit „✓ Stunde abschließen“, in der Tabelle mit dem Knopf für die jüngste offene Stunde oder über den Spaltenkopf (dort auch „Wieder öffnen“), auf der Startseite über „Offene Stunden“. <b>Noten</b>: Tests, Klassenarbeiten, Stand (Ampel), Übersicht (Zeugnisvorschlag); Name antippen öffnet die Kindseite mit Entwicklung, Datenbasis, Notizen für das Elterngespräch und der Sprechtagsansicht. <b>Mehr</b>: Checkliste, Schüler (Kürzel ändern), Einstellungen (Kursname, Gewichte, Stundenplan), Speicher. Rückgängig: Pfeil oben rechts bzw. im Menü.</p>
   <h2>So rechnet das Notenbuch</h2>
-  <p><b>1. Mitarbeit (Sonstige Leistungen im Unterricht).</b> Jede Spalte ist eine Stunde oder eine andere Leistung (Protokoll, Referat, Heft …). Eine Stunde zählt erst, wenn du sie <b>abgeschlossen</b> hast (Startseite → Offene Stunden). In abgeschlossenen Stunden gilt: Wer keinen Eintrag hat, bekommt die neutrale Note (Standard 3,5). Bei anderen Leistungsarten zählt nur, wer einen Eintrag hat. Stempel: <b>++</b> = 1,0, <b>+</b> = 2,0, <b>○</b> = neutral, <b>–</b> = 5,0, <b>––</b> = 6,0 (einstellbar), <b>F</b> = fehlt, zählt nicht. Beim Abschließen einer Stunde bekommen alle ohne Eintrag automatisch den Kreis ○: Sie waren da und sind weder positiv noch negativ aufgefallen. Der Kreis zählt als Beobachtung, wiegt aber wie eine Stunde ohne Eintrag und verändert die Note nicht. Jede Leistungsart hat ein Gewicht; gestempelte Stunden können zusätzlich stärker zählen. Jede Spalte kann statt Stempeln echte Noten aufnehmen (Spaltenkopf → Bewertung „Noten“, bei der Leistungsart „Test“ voreingestellt): Die Note zählt mit ihrem Wert (2+ = 1,7), leere Felder heißen „nicht teilgenommen“ und zählen nicht. Jede Spalte kann eigens gewichtet werden (Spaltenkopf → Gewicht): Doppelstunden zählen mit 2, eine kleine freiwillige Zusatzaufgabe mit ½, eine große mit 2. Als „freiwillig“ gekennzeichnete Arten (z. B. freiwillige Abgaben, Vertiefungsaufgaben) zählen nur, wenn sie die Mitarbeit verbessern, auf Wunsch begrenzt auf eine Höchstverbesserung. Beim zufälligen Einsammeln von Mappen werden nur die eingesammelten Kinder bewertet; wer nicht dran war, bleibt unberührt. Die Mitarbeitsnote ist der gewichtete Durchschnitt. Ausgefallene Stunden werden ignoriert.</p>
+  <p><b>1. Mitarbeit (Sonstige Leistungen im Unterricht).</b> Jede Spalte ist eine Stunde oder eine andere Leistung (Protokoll, Referat, Heft …). Eine Stunde zählt erst, wenn du sie <b>abgeschlossen</b> hast (Startseite → Offene Stunden). In abgeschlossenen Stunden gilt: Wer keinen Eintrag hat, bekommt die neutrale Note (Standard 3,5). Bei anderen Leistungsarten zählt nur, wer einen Eintrag hat. Stempel: <b>++</b> = 1,0, <b>+</b> = 2,0, <b>○</b> = neutral, <b>–</b> = 5,0, <b>––</b> = 6,0 (einstellbar), <b>F</b> = fehlt, zählt nicht. Beim Abschließen einer Stunde bekommen alle ohne Eintrag automatisch den Kreis ○: Sie waren da und sind weder positiv noch negativ aufgefallen. Der Kreis zählt als Beobachtung, wiegt aber wie eine Stunde ohne Eintrag und verändert die Note nicht. Jede Leistungsart hat ein Gewicht; gestempelte Stunden können zusätzlich stärker zählen. Jede Spalte kann statt Stempeln echte Noten aufnehmen (Spaltenkopf → Bewertung „Noten“, bei der Leistungsart „Test“ voreingestellt): Die Note zählt mit ihrem Wert (2+ = 1,7), leere Felder heißen „nicht teilgenommen“ und zählen nicht. Jede Spalte hat einen eigenen Wert in Stunden (Spaltenkopf → Wert; ohne Angabe gilt das Gewicht der Leistungsart): Doppelstunden zählen mit 2, eine kleine freiwillige Zusatzaufgabe mit ½, eine große mit 2. Als „freiwillig“ gekennzeichnete Arten (z. B. freiwillige Abgaben, Vertiefungsaufgaben) zählen nur, wenn sie die Mitarbeit verbessern, auf Wunsch begrenzt auf eine Höchstverbesserung. Beim zufälligen Einsammeln von Mappen werden nur die eingesammelten Kinder bewertet; wer nicht dran war, bleibt unberührt. Die Mitarbeitsnote ist der gewichtete Durchschnitt. Ausgefallene Stunden werden ignoriert.</p>
   <p><b>2. Tests (schriftliche Übungen).</b> Punkte werden in Prozent umgerechnet und über den Notenschlüssel in eine Note übersetzt. Feinschlüssel = 15‑Punkte‑Tabelle mit Tendenzen (2– = 2,3; 1+ zählt in der Sek I als 1,0), Grobschlüssel = ganze Noten. Für eine einzelne Arbeit kann der Schlüssel um einige Prozentpunkte verschoben werden (Fairness‑Check). Tests zählen mit einstellbarem Anteil (Standard 25 %) zu den Sonstigen Leistungen. Leeres Feld = noch nichts eingetragen. „n. m.“ = nicht mitgeschrieben (entschuldigt oder unentschuldigt, mit Nachschreibtermin); solche Arbeiten zählen nicht mit, das Kind steht auf der Startseite bei den Nachschreibern. Wie eine bis zum Halbjahresende nicht nachgeholte Arbeit in die Note eingeht, entscheidest du; es gibt keine automatische 6. Anhang „n“ = nachgeschrieben, „z“ = Zeitverlängerung, nur als Vermerk.</p>
   <p><b>Stand und Ampel.</b> „Stand“ zeigt die Note nach derselben Regel wie das Zeugnis, aber mit dem, was bis heute vorliegt. Der Pfeil vergleicht mit dem Stand vor 4 Wochen und erscheint erst, wenn der Kurs 4 Wochen alt ist. Der „Verlauf HJ“ in der Übersicht vergleicht die zweite Halbjahreshälfte der Mitarbeit mit der ersten und wird nur gezeigt, wenn in beiden Hälften mindestens drei Beobachtungen vorliegen. Die Ampel ist ein Hinweis: gelb bei Grenzbereich, wenigen Beobachtungen (die Erwartung wächst mit der Zahl der Stunden), hoher Fehlquote oder einer nicht mitgeschriebenen Arbeit; rot bei Note ab 4,5, großem Abstand zwischen Mitarbeit und Klassenarbeiten, deutlich schlechterer Mitarbeit seit 4 Wochen oder zwei nicht mitgeschriebenen Arbeiten. Schwellen unter Einstellungen.</p>
   <p><b>3. Klassenarbeiten</b> (nur in Fächern mit Klassenarbeiten, z. B. WP Naturwissenschaften). Gleiche Umrechnung, eigener Beurteilungsbereich. Nach APO‑SI werden beide Bereiche angemessen berücksichtigt, üblich ist 50 : 50 nach Beschluss der Fachkonferenz. Einstellbar.</p>
@@ -537,7 +543,7 @@ function defaultSettings(){
 function newCourse(name, fach = '', halbjahr = ''){
   return { id: uid(), schema: SCHEMA, name, fach, halbjahr, created: Date.now(), updated: Date.now(), synced: false, archived: false, archivedAt: null,
     settings: defaultSettings(), kinds: DEF_KINDS(), criteria: DEF_CRIT(), schedule: [], students: [], lessons: [], marks: {}, reasons: {}, tests: [], klassenarbeiten: [],
-    plans: [newPlan('Sitzplan 1')], ferien: DEF_FERIEN(), checklist: { nachschreiberOk: false, spiegelSeen: false }, quartale: {}, qErstes: 1 };
+    plans: [newPlan('Sitzplan 1')], ferien: DEF_FERIEN(), checklist: { nachschreiberOk: false, spiegelSeen: false }, quartale: {}, qErstes: 1, wV2: true };
 }
 function newPlan(name){ return { id: uid(), name, pos: {}, boardH: 0, tileW: 14, boardW: 100 }; }
 // notizen: freie Beobachtungen fürs Eltern- oder Zeugnisgespräch, art '+' (positiv), '-' (zu verbessern), 'i' (sonstiges)
@@ -602,6 +608,8 @@ function migrate(c){
   if (!c.kinds.find(k => k.id === 'stunde')) c.kinds.unshift(DEF_KINDS()[0]);
   c.kinds.forEach(k => { k.bonus = !!k.bonus; });
   if (!c.kindsV2) { if (!c.kinds.some(k => k.bonus)) c.kinds.push(DEF_FREIWILLIG()); c.kindsV2 = true; } // einmalig ergänzt
+  // Einmalig: bisher wurde l.w mit dem Gewicht der Leistungsart malgenommen, jetzt ist l.w der Gesamtwert. Alte Spalten behalten ihr Gewicht exakt.
+  if (!c.wV2) { for (const l of c.lessons || []) { const kw = ((c.kinds || []).find(k => k.id === (l.kind || 'stunde')) || {}).weight || 1; if (+l.w > 0 && kw !== 1) l.w = +l.w * kw; } c.wV2 = true; }
   if (!c.kindsV3) { if (!c.kinds.some(k => k.id === 'test' || k.eingabe === 'note')) c.kinds.push(DEF_TEST()); c.kindsV3 = true; } // Leistungsart „Test“ einmalig ergänzt
   if (!c.bonusV2) { if (!(+c.settings.bonusMax > 0)) c.settings.bonusMax = 0.75; c.bonusV2 = true; } // Deckel einmalig auf 0,75 setzen
   if (!Array.isArray(c.criteria)) c.criteria = DEF_CRIT();
@@ -666,8 +674,11 @@ function istNotenspalte(c, l){ return eingabeVon(c, l) === 'note'; }
 const isClosed = l => l.status === 'abgeschlossen' && !l.ausfall;
 const SPALTEN_GEWICHTE = [[0.5, '½ Stunde'], [1, '1 Stunde (normal)'], [1.5, '1½ Stunden'], [2, 'Doppelstunde (2)'], [3, '3 Stunden']];
 const spaltenGewicht = l => { const w = +l.w; return w > 0 ? w : 1; };
+// Wert einer Spalte in Stunden: der in der Spalte gesetzte Wert, sonst das Gewicht der Leistungsart (Heft = 2, Referat = 3 …).
+// Seit Version 29 ist l.w der Gesamtwert und wird nicht mehr mit dem Gewicht der Leistungsart malgenommen (Umstellung per c.wV2).
+function spaltenWert(c, l){ const w = +l.w; return w > 0 ? w : (kindOf(c, l).weight || 1); }
 // Kurzkennzeichen fürs Spaltenkopf: DS = Doppelstunde, ×½ / ×2 bei anderen Leistungsarten
-function gewichtKurz(l, kind){ const w = spaltenGewicht(l); if (w === 1) return ''; if ((kind.id === 'stunde') && w === 2) return 'DS'; return '×' + (w === 0.5 ? '½' : w === 1.5 ? '1½' : String(w).replace('.', ',')); }
+function gewichtKurz(l, kind){ const w = +l.w; if (!(w > 0) || w === (kind.weight || 1)) return ''; if ((kind.id === 'stunde') && w === 2) return 'DS'; return '×' + (w === 0.5 ? '½' : w === 1.5 ? '1½' : String(w).replace('.', ',')); }
 function closedLessons(c, until){ return c.lessons.filter(l => isClosed(l) && (!until || l.date <= until)); }
 function openLessons(c){ return c.lessons.filter(l => l.status !== 'abgeschlossen' && !l.ausfall).sort((a, b) => a.date.localeCompare(b.date)); }
 
@@ -680,7 +691,7 @@ function mitarbeitRoh(c, sid, lessons){
     if (kind.id === 'stunde') total++;
     if (m === 'F') { cnt.f++; continue; }
     // Spaltengewicht l.w: Doppelstunde = 2, halbe Zusatzleistung = 0,5 (Standard 1), multipliziert das Gewicht der Leistungsart
-    const kw = (kind.weight || 1) * spaltenGewicht(l);
+    const kw = spaltenWert(c, l);
     let val, wt;
     // Leer zählt nur in Stempelspalten neutraler Arten (Stunden) als unauffällig. In Notenspalten heißt leer „nicht teilgenommen“ und bleibt außen vor.
     if (!m) { if (!kind.neutral || istNotenspalte(c, l)) continue; val = v.n; wt = kw; }
@@ -1048,14 +1059,14 @@ return { NP_NOTE, DEF_FEIN, DEF_GROB, NP_LABEL, MARK_CLS, MARK_LABEL, DEF_KINDS,
   parseNote, noteAusProzent, tendenz, kindOf, markValue, isClosed, closedLessons, openLessons, mitarbeit, trend, kursAlterTage, getResult, einzelNote, schnitt, arbeiten, gesamt, tendenz4, arrow, anteile,
   ampel, ampelCounts, stand, verlauf, nachschreiber, offeneStunden, absentOn, checkliste, focusStudents, pointsTable, itemDist, fairShift, missingScheduleDates, mergeCourses, deepMergeCourse, stampChanges, touchMark, touchResult, tomb, pruneStamps, sampleCourse,
   DEF_FERIEN, feiertage, istFrei, istSchultag, schultageZurueck, benoetigt, wiedervorlagen, kriterienKurs,
-  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST };
+  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST };
 })();
 </script>
 
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'Version 28';
+const APP_VERSION = 'Version 29';
 const KEY = 'notenbuch-sek1-v2';
 const KEY_OLD = 'notenbuch-sek1-v1';
 const STORE_KEY = 'notenbuch-storage-v1';
@@ -1064,7 +1075,7 @@ const { NP_NOTE, DEF_FEIN, DEF_GROB, NP_LABEL, MARK_CLS, MARK_LABEL, DEF_KINDS, 
   parseNote, noteAusProzent, tendenz, kindOf, markValue, isClosed, closedLessons, openLessons, mitarbeit, trend, kursAlterTage, getResult, einzelNote, schnitt, arbeiten, gesamt, tendenz4, arrow, anteile,
   ampel, ampelCounts, stand, verlauf, nachschreiber, offeneStunden, absentOn, checkliste, focusStudents, pointsTable, itemDist, fairShift, missingScheduleDates, mergeCourses, deepMergeCourse, stampChanges, touchMark, touchResult, tomb, pruneStamps, sampleCourse,
   DEF_FERIEN, feiertage, istFrei, istSchultag, schultageZurueck, benoetigt, wiedervorlagen, kriterienKurs,
-  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST } = window.NB;
+  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST } = window.NB;
 // Zeitraum, nach dem gerechnet und angezeigt wird (je Kurs und Gerät): 'q2' = ein Quartal, 'alle' = ganzer Kurs.
 // Voreinstellung: das laufende Quartal, sobald der Kurs Quartale hat; sonst der ganze Kurs.
 function zeitraumWahl(c){ const l = quartalListe(c); if (l.length < 2) return 'alle'; const w = (state.zeitraum || {})[c.id]; if (w === 'alle' || l.some(x => 'q' + x.q === w)) return w; return 'q' + quartalAktuell(c); }
@@ -1375,13 +1386,13 @@ function lessonEditor(c){
     <label>Art<select id="lessonKind">${c.kinds.map(k => `<option value="${k.id}" ${(el.kind || 'stunde') === k.id ? 'selected' : ''}>${esc(k.name)}</option>`).join('')}</select></label>
     <label>Thema (optional)<input type="text" id="lessonTopic" value="${esc(el.topic || '')}" placeholder="z. B. Dichte messen"></label>
     <label title="Stempel: ++ + ○ – ––. Noten: 1+ bis 6 wählen, leer = nicht teilgenommen.">Bewertung<select id="lessonEingabe"><option value="stempel" ${istNotenspalte(c, el) ? '' : 'selected'}>Stempel (++ + ○ – ––)</option><option value="note" ${istNotenspalte(c, el) ? 'selected' : ''}>Noten (1+ bis 6)</option></select></label>
-    <label title="Wie stark diese Spalte zählt: Doppelstunde = 2, halbe Zusatzleistung = ½">Gewicht<select id="lessonW">${SPALTEN_GEWICHTE.map(([w, l]) => `<option value="${w}" ${spaltenGewicht(el) === w ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label title="Wie viele Stunden diese Spalte zählt: Doppelstunde = 2, halbe Zusatzleistung = ½">Wert<select id="lessonW">${(() => { const sw = spaltenWert(c, el); const opts = SPALTEN_GEWICHTE.some(([w]) => w === sw) ? SPALTEN_GEWICHTE : [...SPALTEN_GEWICHTE, [sw, String(sw).replace('.', ',') + ' Stunden']].sort((a, b) => a[0] - b[0]); return opts.map(([w, l]) => `<option value="${w}" ${sw === w ? 'selected' : ''}>${l}${w === (kindOf(c, el).weight || 1) && kindOf(c, el).id !== 'stunde' ? ' – Standard' : ''}</option>`).join(''); })()}</select></label>
     <label class="check" style="margin:0"><input type="checkbox" id="lessonAusfall" ${el.ausfall ? 'checked' : ''}> Ausfall (zählt nicht)</label>
     <button class="${closed ? '' : 'primary'}" id="btnLessonStatus">${closed ? 'Wieder öffnen' : 'Stunde abschließen'}</button>
     ${kindOf(c, el).id !== 'stunde' && !kindOf(c, el).neutral ? `<button id="btnSammeln" title="Wählt Kinder aus, die bei dieser Leistungsart bisher am seltensten dran waren">🎲 Zufällig einsammeln (${c.settings.sammelAnzahl || 5})</button>` : ''}
     <button class="danger" id="btnDeleteLesson">Spalte löschen</button>
     <button id="btnCloseLesson">Fertig</button>
-    <span class="wide flag">${istNotenspalte(c, el) ? `Notenspalte${closed ? ', abgeschlossen' : ', noch offen'}: Zelle antippen und Note wählen. Nur Kinder mit Note werden gewertet. Leer heißt „nicht teilgenommen“ und zählt nicht, auch nicht als 6. Die Spalte wiegt so viel wie ${spaltenGewicht(el) * (kindOf(c, el).weight || 1) === 1 ? 'eine Einzelstunde' : fmt(spaltenGewicht(el) * (kindOf(c, el).weight || 1), 1).replace(',0', '') + ' Einzelstunden'} mit Stempel.` : closed ? 'Abgeschlossen: Diese Stunde zählt für die Noten.' : kindOf(c, el).neutral ?'Offen: Diese Stunde zählt noch nicht. Nach dem Durchsehen abschließen.' : 'Offen. Nur Kinder mit Eintrag werden hier gewertet, alle anderen bleiben unberührt.'}</span>
+    <span class="wide flag">${istNotenspalte(c, el) ? `Notenspalte${closed ? ', abgeschlossen' : ', noch offen'}: Zelle antippen und Note wählen. Nur Kinder mit Note werden gewertet. Leer heißt „nicht teilgenommen“ und zählt nicht, auch nicht als 6. Die Spalte wiegt so viel wie ${spaltenWert(c, el) === 1 ? 'eine Einzelstunde' : fmt(spaltenWert(c, el), 1).replace(',0', '') + ' Einzelstunden'} mit Stempel.` : !kindOf(c, el).neutral && closed ? 'Zählt. Nur Kinder mit Eintrag werden gewertet, alle anderen bleiben unberührt.' : closed ? 'Abgeschlossen: Diese Stunde zählt für die Noten.' : kindOf(c, el).neutral ?'Offen: Diese Stunde zählt noch nicht. Nach dem Durchsehen abschließen.' : 'Offen. Nur Kinder mit Eintrag werden hier gewertet, alle anderen bleiben unberührt.'}</span>
     ${sammelHtml(c, el)}
   </div>`;
 }
@@ -1408,7 +1419,7 @@ function altWarn(c, l){ if (!l || state.review) return ''; const neu = [...c.les
 function addBar(c){
   const miss = missingScheduleDates(c);
   return `<button id="btnAddLesson" class="primary">+ Stunde</button>
-    <select id="addKind" title="Andere Leistung als Spalte anlegen"><option value="">+ Andere Leistung …</option>${c.kinds.filter(k => k.id !== 'stunde').map(k => `<option value="${k.id}">${esc(k.name)}</option>`).join('')}</select>
+    <button id="btnZusatz" title="Heft, Referat, Test, freiwillige Abgabe: bewertet wird nur, wer etwas abgibt">+ Zusatzleistung</button>
     ${miss.length ? `<button id="btnFillSchedule" title="${miss.map(shortDate).join(', ')}">Stunden nachtragen (${miss.length})</button>` : ''}`;
 }
 function lessonHead(c, l){
@@ -1430,7 +1441,7 @@ function renderMitarbeit(c){
     const row = c.marks[st.id] || {}, rs = c.reasons[st.id] || {};
     const cells = c.lessons.map((l, ci) => { const m = row[l.id] || ''; return `<td class="cell m-${MARK_CLS[m]} ${rs[l.id] ? 'hasreason' : ''} ${l.ausfall ? 'ausfall' : ''} ${l.status !== 'abgeschlossen' ? 'offen' : ''}${qStart.has(l.id) ? ' qstart' : ''}${nSpalten.has(l.id) ? ' ncol' : ''}" tabindex="0" data-sid="${st.id}" data-lid="${l.id}" data-r="${r}" data-c="${ci}" title="${esc(rs[l.id] || (nSpalten.has(l.id) ? (m ? 'Note ändern' : 'Note wählen (leer = nicht teilgenommen)') : ''))}">${MARK_LABEL[m]}</td>`; }).join('');
     const sm = state.sammel && state.sammel.cid === c.id && state.sammel.lid === state.editLesson && state.sammel.ids.includes(st.id);
-    return `<tr id="row-${st.id}" class="${focus.has(st.id) ? 'focus' : ''} ${sm ? 'sammel' : ''}"><th class="sticky-col" title="${esc(st.name)}">${sm ? '🎲 ' : ''}${esc(st.name)}</th>${cells}<td class="sum" data-sum="${st.id}">${sumCell(c, st.id)}</td></tr>`;
+    return `<tr id="row-${st.id}" class="${focus.has(st.id) ? 'focus' : ''} ${sm ? 'sammel' : ''}"><th class="sticky-col" title="${esc(st.name)}: antippen für alle Einträge">${sm ? '🎲 ' : ''}<button class="namebtn" data-detail="${st.id}" data-ro="1">${esc(st.name)}</button></th>${cells}<td class="sum" data-sum="${st.id}">${sumCell(c, st.id)}</td></tr>`;
   }).join('');
   const table = !c.students.length ? `<div class="empty">Noch keine Schüler im Kurs. Trage sie unter „Schüler“ ein.</div>`
     : !c.lessons.length ? `<div class="empty">Noch keine Stunden. Tippe auf „+ Stunde“ oder hinterlege in den Einstellungen deinen Stundenplan.</div>`
@@ -1439,7 +1450,7 @@ function renderMitarbeit(c){
     <div class="toolbar">${stampBar()}${undoBar()}<div class="spacer"></div>${viewToggle()}${micButton()}${addBar(c)}</div>
     ${zeitraumBar(c, true)}
     <div class="toolbar">${focusBar(c)}<div class="spacer"></div>${lo ? `<button class="small primary" data-lesson-status="${lo.id}" title="Alle ohne Eintrag bekommen den Kreis ○">✓ Stunde vom ${weekday(lo.date)} ${shortDate(lo.date)} abschließen</button>` : ''}${open ? `<button class="small" data-review-course="${c.id}">${open} offene Stunde${open > 1 ? 'n' : ''} durchsehen</button>` : '<span class="flag">Alle Stunden abgeschlossen</span>'}<span class="flag">${c.lessons.length} Spalten · ${c.students.length} Schüler</span></div>
-    <p class="hint">Stempel wählen, dann Zellen antippen (nochmal antippen löscht). In <b>Notenspalten</b> (z. B. „Test“, im Spaltenkopf unter „Bewertung“ umstellbar) öffnet ein Tipp die Notenauswahl 1+ bis 6; leer heißt „nicht teilgenommen“ und zählt nicht. Graue Spalten sind noch offen und zählen nicht, bis du sie abschließt: mit dem Knopf oben für die jüngste offene Stunde, oder Spaltenkopf antippen → „Stunde abschließen“ bzw. „Wieder öffnen“. Abgeschlossene Stunden ohne Eintrag zählen als <b>${fmt(c.settings.values.n, 1)}</b>. <span class="desk">Tastatur: <kbd>+</kbd> <kbd>-</kbd> (doppelt für ++ / ––), <kbd>o</kbd>, <kbd>F</kbd>, <kbd>Entf</kbd>, Pfeiltasten.</span></p>
+    <p class="hint">Stempel wählen, dann Zellen antippen (nochmal antippen löscht). Name antippen zeigt alle Einträge des Kindes. Für Hefte, Referate, Tests oder freiwillige Abgaben: „+ Zusatzleistung“. Dort bewertest du nur, wer etwas abgegeben hat. In <b>Notenspalten</b> (z. B. „Test“, im Spaltenkopf unter „Bewertung“ umstellbar) öffnet ein Tipp die Notenauswahl 1+ bis 6; leer heißt „nicht teilgenommen“ und zählt nicht. Graue Spalten sind noch offen und zählen nicht, bis du sie abschließt: mit dem Knopf oben für die jüngste offene Stunde, oder Spaltenkopf antippen → „Stunde abschließen“ bzw. „Wieder öffnen“. Abgeschlossene Stunden ohne Eintrag zählen als <b>${fmt(c.settings.values.n, 1)}</b>. <span class="desk">Tastatur: <kbd>+</kbd> <kbd>-</kbd> (doppelt für ++ / ––), <kbd>o</kbd>, <kbd>F</kbd>, <kbd>Entf</kbd>, Pfeiltasten.</span></p>
     ${lessonEditor(c)}
     <div class="scroll">${table}</div>
   </section>`;
@@ -1731,10 +1742,9 @@ function renderDetail(c, st){
   const g = gesamt(c, st); const idx = c.students.indexOf(st); const a = ampel(c, st, g); const t4 = tendenz4(c, st); const ar = arrow(t4.delta);
   const items = [...c.tests.map(t => ({ t, art: 'Test' })), ...(c.settings.hasKA ? c.klassenarbeiten.map(t => ({ t, art: 'KA' })) : [])];
   const rows = items.map(({ t, art }) => { const n = einzelNote(c, t, st.id); const r = getResult(t, st.id); return `<tr><td>${art}</td><td>${esc(t.name)}</td><td>${shortDate(t.date)}</td><td class="num">${!r ? '<span class="flag">noch nichts eingetragen</span>' : r.s === 'nm' ? `n. m.${r.g === 'u' ? ' (unentsch.)' : ''}${r.t ? ' · ' + shortDate(r.t) : ''}` : esc(r.v) + (t.mode === 'note' ? '' : ' / ' + t.max) + (r.f ? ' ' + r.f : '')}</td><td class="num">${n == null ? '–' : pill(n, 1)}</td></tr>`; }).join('');
-  const marks = closedLessons(c).filter(l => (c.marks[st.id] || {})[l.id]).sort((a, b) => a.date.localeCompare(b.date)).map(l => `<span class="pill m-${MARK_CLS[c.marks[st.id][l.id]]}" title="${esc(longDate(l.date))} ${esc(kindOf(c, l).name)}${(c.reasons[st.id] || {})[l.id] ? ' – ' + esc(c.reasons[st.id][l.id]) : ''}">${shortDate(l.date)} ${MARK_LABEL[c.marks[st.id][l.id]]}</span>`).join(' ');
   const gesp = (st.gespraeche || []).slice().reverse().map(x => `<li><b>${shortDate(x.date)}${x.date.slice(0, 4)}</b> ${esc(x.text)}</li>`).join('');
   return `<section class="pane detail">
-    <div class="toolbar"><button id="btnDetailBack" data-ro="1">← Übersicht</button><h2>${esc(st.name)}</h2>${ampelDot(a, true)}<div class="spacer"></div><button class="small" data-detail-nav="-1" data-ro="1" ${idx <= 0 ? 'disabled' : ''}>◀ vorige</button><button class="small" data-detail-nav="1" data-ro="1" ${idx >= c.students.length - 1 ? 'disabled' : ''}>nächste ▶</button><button class="primary" data-sprechtag="${st.id}" data-ro="1">Sprechtagsansicht</button><button id="btnPrint" data-ro="1">Drucken</button></div>
+    <div class="toolbar"><button id="btnDetailBack" data-ro="1">← ${({ mitarbeit: 'Mitarbeit', stand: 'Stand', start: 'Start' })[state.detailBack] || 'Übersicht'}</button><h2>${esc(st.name)}</h2>${ampelDot(a, true)}<div class="spacer"></div><button class="small" data-detail-nav="-1" data-ro="1" ${idx <= 0 ? 'disabled' : ''}>◀ vorige</button><button class="small" data-detail-nav="1" data-ro="1" ${idx >= c.students.length - 1 ? 'disabled' : ''}>nächste ▶</button><button class="primary" data-sprechtag="${st.id}" data-ro="1">Sprechtagsansicht</button><button id="btnPrint" data-ro="1">Drucken</button></div>
     ${zeitraumBar(c, true)}
     <h1 class="print-only">${esc(c.name)} · ${esc(st.name)}${c.zeitraum ? ` · ${c.zeitraum.q}. Quartal` : ''} – Stand ${longDate(today())}</h1>
     <p class="ampeltext ${a.farbe}">${a.farbe === 'rot' ? '🔴' : a.farbe === 'gelb' ? '🟡' : '🟢'} ${a.gruende.length ? esc(a.gruende.join(' · ')) : 'Alles in Ordnung'}</p>
@@ -1762,7 +1772,8 @@ function renderDetail(c, st){
     <p class="hint no-print">Kurze Beobachtungen, positiv wie negativ, mit Datum. Sie erscheinen gesammelt in der Sprechtagsansicht, nach Positiv und „Zu verbessern“ getrennt. Die Gründe beim Stempeln („Was aufgefallen ist“) werden dort ebenfalls gezählt.</p>
     ${notizenHtml(st, true)}
     <div class="row no-print" style="margin-top:6px;align-items:flex-end"><label>Art<select id="notizArt"><option value="+">👍 positiv</option><option value="-">👎 zu verbessern</option><option value="i">ℹ sonstiges</option></select></label><label style="flex:1;min-width:200px">Notiz<input type="text" id="notizText" placeholder="z. B. hilft Mitschülern beim Experiment" enterkeyhint="done"></label><label>Datum<input type="date" id="notizDate" value="${today()}"></label><button class="primary" id="btnNotizSave">Speichern</button></div>
-    <h3>Einträge</h3><p>${marks || '<span class="flag">keine</span>'}</p>
+    <h3>Alle Einträge${c.zeitraum ? ` im ${c.zeitraum.q}. Quartal` : ''}</h3>
+    ${eintraegeHtml(c, st)}
     ${rows ? `<h3>Schriftliches</h3><table><thead><tr><th>Art</th><th>Bezeichnung</th><th>Datum</th><th class="num">Ergebnis</th><th class="num">Note</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
     <h3>Formulierungsvorschlag für Konferenz oder Elterngespräch</h3>
     <div class="text" id="detailText">${esc(detailText(c, st, g))}</div>
@@ -1971,7 +1982,7 @@ function renderEinstellungen(c){
         <label class="check"><input type="checkbox" data-set="settings.autoKreis" ${s.autoKreis !== false ? 'checked' : ''}> Beim Abschließen alle ohne Eintrag als ○ eintragen (zählt als Beobachtung, ändert die Note nicht)</label>
         <p class="hint">Beispiel: 20 Stunden, 5× „+“ und 1× „++“ ergibt mit Gewicht 1 die Note 3,0, mit Gewicht 2 die Note 2,6.</p>
         <h3>Leistungsarten</h3>
-        <p class="hint">Gewicht 2 = zählt wie zwei Stempel; das ist der Standard für alle Spalten dieser Art. Für eine einzelne Abgabe stellst du im Spaltenkopf ½, 1 oder 2 Stunden ein (z. B. kleine Vertiefungsaufgabe = ½, große = 2). „Ohne Eintrag = neutral“ gilt nur für Stunden; bei Mappen, Abgaben usw. bleibt ein leeres Feld unbewertet, wer nicht dran war, hat also keinen Nachteil. „Freiwillig“ heißt: zählt nur, wenn es die Mitarbeit verbessert, eine schwache freiwillige Abgabe schadet nie.</p>
+        <p class="hint">Gewicht 2 = zählt wie zwei Stempel; das ist der Standard für alle Spalten dieser Art. Für eine einzelne Abgabe stellst du im Spaltenkopf unter „Wert“ ½, 1 oder 2 Stunden ein, das ersetzt den Standard (z. B. kleine Vertiefungsaufgabe = ½, große = 2). „Ohne Eintrag = neutral“ gilt nur für Stunden; bei Mappen, Abgaben usw. bleibt ein leeres Feld unbewertet, wer nicht dran war, hat also keinen Nachteil. „Freiwillig“ heißt: zählt nur, wenn es die Mitarbeit verbessert, eine schwache freiwillige Abgabe schadet nie.</p>
         <ul class="kinds">${c.kinds.map((k, i) => `<li><input type="text" data-kind="${i}.name" value="${esc(k.name)}" ${k.id === 'stunde' ? 'disabled' : ''}><label>Kürzel <input type="text" data-kind="${i}.short" value="${esc(k.short)}" style="width:60px" ${k.id === 'stunde' ? 'disabled' : ''}></label><label>Gewicht <input type="number" data-kind="${i}.weight" value="${k.weight}" min="0.5" max="10" step="0.5"></label><label class="check" style="margin:0"><input type="checkbox" data-kind="${i}.neutral" ${k.neutral ? 'checked' : ''} ${k.id === 'stunde' ? 'disabled' : ''}> ohne Eintrag = neutral</label><label class="check" style="margin:0" title="Zählt nur, wenn es die Mitarbeit verbessert"><input type="checkbox" data-kind="${i}.bonus" ${k.bonus ? 'checked' : ''} ${k.id === 'stunde' ? 'disabled' : ''}> freiwillig</label><label title="Vorgabe für neue Spalten dieser Art, je Spalte umstellbar">Bewertung <select data-kind="${i}.eingabe" ${k.id === 'stunde' ? 'disabled' : ''}><option value="stempel" ${k.eingabe === 'note' ? '' : 'selected'}>Stempel</option><option value="note" ${k.eingabe === 'note' ? 'selected' : ''}>Noten</option></select></label>${k.id === 'stunde' ? '' : `<button class="small danger" data-del-kind="${i}">✕</button>`}</li>`).join('')}</ul>
         <div class="row" style="margin-top:8px"><button class="small" id="btnAddKind">+ Leistungsart</button></div>
         <div class="row"><label>Freiwilliges verbessert die Mitarbeit höchstens um … Noten (Empfehlung 0,75; 0 = unbegrenzt)${numIn('settings.bonusMax', s.bonusMax || 0, 'min="0" max="3" step="0.05"')}</label><label>Zufällig einsammeln: Anzahl${numIn('settings.sammelAnzahl', s.sammelAnzahl || 5, 'min="1" max="40" step="1"')}</label></div>
@@ -2036,6 +2047,40 @@ function showNotePopover(el, sid, lid){
   const r = el.getBoundingClientRect(); const pw = Math.min(320, window.innerWidth - 16); const ph = p.offsetHeight || 330;
   p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left)) + 'px';
   p.style.top = Math.max(8, Math.min(window.innerHeight - ph - 8, r.bottom + 4)) + 'px';
+}
+// Auswahl „Zusatzleistung“: Art, Bewertung, Gewicht und Datum in einem Schritt. Bewertet wird später nur, wer etwas abgibt.
+let zusatzWahl = null;
+function zusatzStart(c){
+  const arten = c.kinds.filter(k => k.id !== 'stunde'); const last = state.zusatzLast || {};
+  const k = arten.find(x => x.id === last.kind) || arten.find(x => x.bonus) || arten[0];
+  zusatzWahl = { kind: k ? k.id : '', eingabe: last.eingabe || 'note', w: k && last.kind === k.id && last.w ? last.w : (k ? k.weight || 1 : 1), datum: today() };
+}
+function showZusatzPopover(c){
+  const el = $('#btnZusatz'); if (!el) return; if (!zusatzWahl) zusatzStart(c); const z = zusatzWahl; const p = $('#popover');
+  const arten = c.kinds.filter(k => k.id !== 'stunde'); const k = arten.find(x => x.id === z.kind);
+  const wahl = (attr, val, cur, label) => `<button class="small ${String(cur) === String(val) ? 'primary' : ''}" data-${attr}="${esc(String(val))}">${label}</button>`;
+  p.innerHTML = `<span class="flag" style="width:100%">Neue Zusatzleistung. Du bewertest danach nur die Kinder, die etwas abgegeben haben. Alle anderen bleiben unberührt: kein Kreis, keine schlechte Note.</span>
+    <div class="zwahl"><span class="lbl">Art</span>${arten.map(a => wahl('zkind', a.id, z.kind, esc(a.name))).join('')}</div>
+    <div class="zwahl"><span class="lbl">Bewertung</span>${wahl('zeingabe', 'note', z.eingabe, 'Noten (1+ bis 6)')}${wahl('zeingabe', 'stempel', z.eingabe, 'Stempel (++ bis ––)')}</div>
+    <div class="zwahl"><span class="lbl">Wert (wie viele Stunden)</span>${SPALTEN_GEWICHTE.map(([w, l]) => wahl('zw', w, z.w, w === 0.5 ? '½' : w === 1.5 ? '1½' : String(w))).join('')}</div>
+    <div class="zwahl"><span class="lbl">Datum</span><input type="date" id="zDatum" value="${esc(z.datum)}"></div>
+    ${k && k.bonus ? `<span class="flag" style="width:100%">„${esc(k.name)}“ ist freiwillig: zählt nur, wenn es die Mitarbeit verbessert${+c.settings.bonusMax > 0 ? `, höchstens um ${fmt(+c.settings.bonusMax, 2).replace(/0$/, '')} Noten` : ''}.</span>` : ''}
+    <button class="primary" data-zanlegen="1" style="width:100%">Spalte anlegen</button>`;
+  p.hidden = false;
+  const r = el.getBoundingClientRect(); const pw = Math.min(320, window.innerWidth - 16); const ph = p.offsetHeight || 400;
+  p.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left)) + 'px';
+  p.style.top = Math.max(8, Math.min(window.innerHeight - ph - 8, r.bottom + 4)) + 'px';
+}
+// Alle Einträge eines Kindes als Liste: Datum, Art, Eintrag, was er zählt, Grund oder Thema
+function eintraegeHtml(c, st){
+  const row = c.marks[st.id] || {}, rs = c.reasons[st.id] || {}; const v = c.settings.values;
+  const ls = c.lessons.filter(l => row[l.id]).sort((a, b) => a.date.localeCompare(b.date));
+  if (!ls.length) return `<p class="flag">Keine Einträge${c.zeitraum ? ' in diesem Quartal' : ''}.</p>`;
+  return `<div class="scroll"><table class="eintraege"><thead><tr><th>Datum</th><th>Art</th><th>Eintrag</th><th>zählt als</th><th>Grund / Thema</th></tr></thead><tbody>${ls.map(l => {
+    const m = row[l.id]; const k = kindOf(c, l); const gw = spaltenWert(c, l); const gk = gewichtKurz(l, k);
+    const wert = m === 'F' ? 'gefehlt, zählt nicht' : l.ausfall ? 'Ausfall, zählt nicht' : l.status !== 'abgeschlossen' ? 'Stunde noch offen' : `${fmt(markValue(v, m), 1)}${gw !== 1 ? ` · Wert ${String(gw).replace('.', ',')} Std.` : ''}${k.bonus ? ' · nur verbessernd' : ''}`;
+    return `<tr><td>${weekday(l.date)} ${shortDate(l.date)}</td><td>${esc(k.name)}${gk ? ` <span class="gw">${gk}</span>` : ''}</td><td><span class="pill m-${MARK_CLS[m]}">${MARK_LABEL[m]}</span></td><td class="flag">${wert}</td><td>${esc([rs[l.id], l.topic].filter(Boolean).join(' · '))}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
 }
 function showReasonPopover(el, sid, lid){
   const c = course(); const p = $('#popover'); const cur = (c.reasons[sid] || {})[lid] || '';
@@ -2233,6 +2278,17 @@ $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-ta
   if (state.tab === 'uebersicht' && c && !c.checklist.spiegelSeen && !c.archived) { c.checklist.spiegelSeen = true; sync.mark(c.id); }
   persistLocal(); render(); });
 $('#popover').addEventListener('click', e => { const c = course(); const t = e.target; e.stopPropagation();
+  // Zusatzleistung: Auswahl ändern und Spalte anlegen
+  const zk = t.closest('[data-zkind]'); if (zk && zusatzWahl) { zusatzWahl.kind = zk.dataset.zkind; const kk = c.kinds.find(x => x.id === zusatzWahl.kind); if (kk && kk.eingabe) zusatzWahl.eingabe = kk.eingabe; if (kk) zusatzWahl.w = kk.weight || 1; const d = $('#zDatum'); if (d) zusatzWahl.datum = d.value; showZusatzPopover(c); return; }
+  const ze = t.closest('[data-zeingabe]'); if (ze && zusatzWahl) { zusatzWahl.eingabe = ze.dataset.zeingabe; const d = $('#zDatum'); if (d) zusatzWahl.datum = d.value; showZusatzPopover(c); return; }
+  const zw = t.closest('[data-zw]'); if (zw && zusatzWahl) { zusatzWahl.w = +zw.dataset.zw; const d = $('#zDatum'); if (d) zusatzWahl.datum = d.value; showZusatzPopover(c); return; }
+  if (t.closest('[data-zanlegen]') && zusatzWahl) { if (guardArchived(c)) return; const z = zusatzWahl; const kk = c.kinds.find(x => x.id === z.kind); if (!kk) return;
+    const d = ($('#zDatum') || {}).value || today(); undoPush(c, `${kk.name} anlegen`);
+    const l = addLesson(c, kk.id, /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : today()); l.eingabe = z.eingabe === 'stempel' ? 'stempel' : 'note'; if (z.w !== (kk.weight || 1)) l.w = z.w; else delete l.w;
+    if (!kk.neutral) l.status = 'abgeschlossen'; // zählt sofort, nur für Kinder mit Eintrag; kein Abschließen nötig
+    state.zusatzLast = { kind: kk.id, eingabe: l.eingabe, w: z.w }; zusatzWahl = null; state.editLesson = l.id; state.curLesson = l.id; sync.mark(c.id); persistLocal(); hidePopover(); renderView();
+    const sc = $('.scroll'); if (sc) sc.scrollLeft = sc.scrollWidth;
+    toast(`${kk.name} angelegt. Jetzt nur die Kinder bewerten, die etwas abgegeben haben${l.eingabe === 'note' ? ': Zelle antippen, Note wählen' : ''}. Alle anderen bleiben unberührt.`, 5000); return; }
   // Note aus der Notenauswahl übernehmen (Tabelle oder Sitzplan)
   const nb = t.closest('[data-note]'); if (nb) { const { sid, lid, note } = nb.dataset; const el = $(`td.cell[data-sid="${sid}"][data-lid="${lid}"]`) || $(`.tile[data-tile="${sid}"]`); hidePopover(); if (el) applyMark(el, note, { noReason: true }); return; }
   const b = t.closest('[data-reason]'); if (b) { const { sid, lid, reason } = b.dataset;
@@ -2245,7 +2301,7 @@ $('#popover').addEventListener('click', e => { const c = course(); const t = e.t
 });
 $('#popover').addEventListener('change', e => { const t = e.target; if (t.matches('[data-nm-t]')) { setNm(course(), t.dataset.item, t.dataset.sid, { t: t.value }); } });
 function renderViewKeepPopover(){ const p = $('#popover'); const html = p.innerHTML, st = p.style.cssText, hid = p.hidden; renderView(); p.innerHTML = html; p.style.cssText = st; p.hidden = hid; }
-document.addEventListener('click', e => { if (!e.target.closest('#popover') && !e.target.closest('td.cell') && !e.target.closest('.tile') && !e.target.closest('[data-nm-edit]') && !e.target.closest('[data-nm-set]')) hidePopover(); });
+document.addEventListener('click', e => { if (!e.target.closest('#popover') && !e.target.closest('#btnZusatz') && !e.target.closest('td.cell') && !e.target.closest('.tile') && !e.target.closest('[data-nm-edit]') && !e.target.closest('[data-nm-set]')) hidePopover(); });
 
 const view = $('#view');
 view.addEventListener('focusout', () => { if (sync.deferRender) { sync.deferRender = false; setTimeout(() => { if (!isTyping()) render(); else sync.deferRender = true; }, 150); } });
@@ -2376,7 +2432,7 @@ view.addEventListener('click', async e => {
   const fo = t.closest('[data-focus]'); if (fo) { const row = $('#row-' + fo.dataset.focus); if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('focus'); } return; }
   const lh = t.closest('[data-edit-lesson]'); if (lh) { state.editLesson = state.editLesson === lh.dataset.editLesson ? null : lh.dataset.editLesson; renderView(); return; }
   const ih = t.closest('[data-edit-item]'); if (ih) { state.editItem = state.editItem === ih.dataset.editItem ? null : ih.dataset.editItem; renderView(); return; }
-  const dt = t.closest('[data-detail]'); if (dt) { state.detail = dt.dataset.detail; state.tab = 'uebersicht'; renderTabs(); renderView(); return; }
+  const dt = t.closest('[data-detail]'); if (dt) { if (!state.detail) state.detailBack = state.tab; state.detail = dt.dataset.detail; state.tab = 'uebersicht'; renderTabs(); renderView(); window.scrollTo(0, 0); return; }
   const dn = t.closest('[data-detail-nav]'); if (dn) { const i = c.students.findIndex(s => s.id === state.detail) + (+dn.dataset.detailNav); if (c.students[i]) { state.detail = c.students[i].id; renderView(); } return; }
   const sp = t.closest('[data-sprechtag]'); if (sp) { state.sprechtag = sp.dataset.sprechtag; renderView(); window.scrollTo(0, 0); return; }
   const so = t.closest('[data-sort]'); if (so) { state.standSort = so.dataset.sort; persistLocal(); renderView(); return; }
@@ -2424,7 +2480,8 @@ view.addEventListener('click', async e => {
     case 'btnAddCrit': c.criteria.push('Neues Kriterium'); sync.mark(); renderView(); break;
     case 'btnCsv': csvExport(c); break;
     case 'btnPrint': window.print(); break;
-    case 'btnDetailBack': state.detail = null; renderView(); break;
+    case 'btnDetailBack': { state.detail = null; const zurueck = state.detailBack; state.detailBack = null; if (zurueck && zurueck !== 'uebersicht') { state.tab = zurueck; renderTabs(); } renderView(); break; }
+    case 'btnZusatz': { if (guardArchived(c)) return; const p = $('#popover'); if (!p.hidden && p.querySelector('[data-zanlegen]')) { hidePopover(); return; } zusatzStart(c); showZusatzPopover(c); break; }
     case 'btnSprechtagBack': state.sprechtag = null; renderView(); break;
     case 'btnQuartalNeu': { if (guardArchived(c)) return; const n = quartalNaechstes(c); if (!n) return; const l = quartalListe(c); const letzter = l[l.length - 1];
       const d = await ask(`Ab welchem Tag sollen Stunden, Tests und Klassenarbeiten zum ${n}. Quartal zählen?\n\nAlles davor bleibt im ${letzter.q}. Quartal erhalten und ist weiter einsehbar. Es wird nichts gelöscht. Die Zeugnisnote rechnet weiter mit dem gesamten Kurs.`, { input: today(), date: true, okLabel: `${n}. Quartal beginnen` });
@@ -2527,7 +2584,7 @@ view.addEventListener('change', async e => {
   if (t.id === 'itemShift' || t.id === 'itemMax' || t.id === 'itemDate') { renderView(); return; }
   if (t.id === 'lessonEingabe') { const l = c.lessons.find(x => x.id === state.editLesson); if (!l) return; undoPush(c, 'Bewertungsart ändern'); l.eingabe = t.value === 'note' ? 'note' : 'stempel'; sync.mark(); renderView();
     toast(l.eingabe === 'note' ? 'Notenspalte: Zelle antippen und Note wählen. Leer = nicht teilgenommen, zählt nicht.' : 'Stempelspalte: ++ + ○ – –– wie gewohnt.', 4500); return; }
-  if (t.id === 'lessonKind' || t.id === 'lessonAusfall' || t.id === 'lessonW') { const l = c.lessons.find(x => x.id === state.editLesson); if (!l) return; if (t.id === 'lessonKind') { l.kind = t.value; delete l.eingabe; } else if (t.id === 'lessonW') { undoPush(c, 'Spaltengewicht ändern'); const w = +t.value; if (w === 1) delete l.w; else l.w = w; } else l.ausfall = t.checked; sync.mark(); renderView(); return; }
+  if (t.id === 'lessonKind' || t.id === 'lessonAusfall' || t.id === 'lessonW') { const l = c.lessons.find(x => x.id === state.editLesson); if (!l) return; if (t.id === 'lessonKind') { l.kind = t.value; delete l.eingabe; } else if (t.id === 'lessonW') { undoPush(c, 'Wert der Spalte ändern'); const w = +t.value; if (w === (kindOf(c, l).weight || 1)) delete l.w; else l.w = w; } else l.ausfall = t.checked; sync.mark(); renderView(); return; }
   if (t.matches('[data-sched-dauer]')) { const e2 = c.schedule.find(x => +x.wd === +t.dataset.schedDauer); if (e2) { e2.dauer = t.checked ? 2 : 1; sync.mark(); } return; }
   // Quartalsgrenzen in den Einstellungen
   if (t.matches('[data-quartal-ab]')) { if (guardArchived(c)) return; const n = +t.dataset.quartalAb; const v = t.value; c.quartale ||= {};
