@@ -156,6 +156,13 @@ html.gross .assess select.ptsel{width:92px;font-size:17px;min-height:44px}
 .trend.up{color:var(--pp)} .trend.down{color:var(--m)}
 .ov input.override{width:60px;text-align:center;font-family:var(--mono);font-weight:700;padding:4px}
 .ov input.bem{width:200px}
+/* Notenspiegel-Raster: 1 bis 6 mit Anzahl */
+.mspiegel{display:grid;grid-template-columns:repeat(6,minmax(24px,1fr));gap:2px;margin-top:4px;max-width:200px}
+.mspiegel span{display:flex;flex-direction:column;align-items:center;border-radius:4px;padding:1px 2px;line-height:1.15;background:var(--surface);border:1px solid var(--line)}
+.mspiegel i{font-style:normal;font-size:10px;opacity:.75} .mspiegel b{font-family:var(--mono);font-size:13px;color:inherit}
+.mspiegel span:not([class]){color:var(--muted)} .mspiegel span:not([class]) b{color:var(--muted);font-weight:400}
+td.num .mspiegel{margin-left:auto;min-width:170px} .spaltenspiegel .mspiegel{max-width:260px} td.navg{font-family:var(--mono);font-size:11px;white-space:nowrap;text-align:center}
+html.gross .mspiegel b{font-size:15px} html.gross .mspiegel i{font-size:12px}
 /* Zusatzleistung anlegen */
 .zwahl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;margin:2px 0} .zwahl .lbl{width:100%;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .zwahl button.small{min-height:34px}
@@ -911,6 +918,12 @@ function pointsTable(c, it){
   const th = s.key === 'grob' ? s.grob.map((p, i) => [String(i + 1), p]) : [['1', s.fein[2]], ['2', s.fein[5]], ['3', s.fein[8]], ['4', s.fein[11]], ['5', s.fein[14]]];
   return th.map(([g, p]) => [g, Math.max(0, Math.ceil((max * (p - shift) / 100) * 2) / 2)]);
 }
+// Notenspiegel einer Notenspalte in der Mitarbeit: 2+ und 2− zählen als 2. Leer = nicht teilgenommen, F = gefehlt.
+function spaltenDist(c, l){
+  const cnt = [0,0,0,0,0,0,0]; let sum = 0, k = 0, fehlt = 0, ohne = 0;
+  for (const st of c.students) { const m = (c.marks[st.id] || {})[l.id] || ''; if (m === 'F') { fehlt++; continue; } if (!istNote(m)) { ohne++; continue; } const g = parseNote(m); cnt[Math.round(clamp(g))]++; sum += g; k++; }
+  return { cnt, k, fehlt, ohne, avg: k ? sum / k : null };
+}
 function itemDist(c, it){
   const cnt = [0,0,0,0,0,0,0]; let sum = 0, k = 0, nm = 0, offen = 0;
   for (const st of c.students) { const r = getResult(it, st.id); if (!r) { offen++; continue; } if (r.s === 'nm') { nm++; continue; } const g = einzelNote(c, it, st.id); if (g == null) continue; cnt[Math.round(clamp(g))]++; sum += g; k++; }
@@ -1059,14 +1072,14 @@ return { NP_NOTE, DEF_FEIN, DEF_GROB, NP_LABEL, MARK_CLS, MARK_LABEL, DEF_KINDS,
   parseNote, noteAusProzent, tendenz, kindOf, markValue, isClosed, closedLessons, openLessons, mitarbeit, trend, kursAlterTage, getResult, einzelNote, schnitt, arbeiten, gesamt, tendenz4, arrow, anteile,
   ampel, ampelCounts, stand, verlauf, nachschreiber, offeneStunden, absentOn, checkliste, focusStudents, pointsTable, itemDist, fairShift, missingScheduleDates, mergeCourses, deepMergeCourse, stampChanges, touchMark, touchResult, tomb, pruneStamps, sampleCourse,
   DEF_FERIEN, feiertage, istFrei, istSchultag, schultageZurueck, benoetigt, wiedervorlagen, kriterienKurs,
-  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST };
+  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST, spaltenDist };
 })();
 </script>
 
 <script>
 (() => {
 'use strict';
-const APP_VERSION = 'Version 29';
+const APP_VERSION = 'Version 30';
 const KEY = 'notenbuch-sek1-v2';
 const KEY_OLD = 'notenbuch-sek1-v1';
 const STORE_KEY = 'notenbuch-storage-v1';
@@ -1075,7 +1088,7 @@ const { NP_NOTE, DEF_FEIN, DEF_GROB, NP_LABEL, MARK_CLS, MARK_LABEL, DEF_KINDS, 
   parseNote, noteAusProzent, tendenz, kindOf, markValue, isClosed, closedLessons, openLessons, mitarbeit, trend, kursAlterTage, getResult, einzelNote, schnitt, arbeiten, gesamt, tendenz4, arrow, anteile,
   ampel, ampelCounts, stand, verlauf, nachschreiber, offeneStunden, absentOn, checkliste, focusStudents, pointsTable, itemDist, fairShift, missingScheduleDates, mergeCourses, deepMergeCourse, stampChanges, touchMark, touchResult, tomb, pruneStamps, sampleCourse,
   DEF_FERIEN, feiertage, istFrei, istSchultag, schultageZurueck, benoetigt, wiedervorlagen, kriterienKurs,
-  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST } = window.NB;
+  mitarbeitReihe, mitarbeitReiheKurs, verlaufKurs, kursMittel, datenbasis, neutralFuellen, zufallsAuswahl, DEF_FREIWILLIG, gesteRichtung, SPALTEN_GEWICHTE, spaltenGewicht, spaltenWert, gewichtKurz, planDauer, NOTEN_WAHL, modusWechsel, quartalVorbelegen, quartalListe, quartalVon, quartalAktuell, quartalNaechstes, zeitraumKurs, istNote, eingabeVon, istNotenspalte, DEF_TEST, spaltenDist } = window.NB;
 // Zeitraum, nach dem gerechnet und angezeigt wird (je Kurs und Gerät): 'q2' = ein Quartal, 'alle' = ganzer Kurs.
 // Voreinstellung: das laufende Quartal, sobald der Kurs Quartale hat; sonst der ganze Kurs.
 function zeitraumWahl(c){ const l = quartalListe(c); if (l.length < 2) return 'alle'; const w = (state.zeitraum || {})[c.id]; if (w === 'alle' || l.some(x => 'q' + x.q === w)) return w; return 'q' + quartalAktuell(c); }
@@ -1393,6 +1406,7 @@ function lessonEditor(c){
     <button class="danger" id="btnDeleteLesson">Spalte löschen</button>
     <button id="btnCloseLesson">Fertig</button>
     <span class="wide flag">${istNotenspalte(c, el) ? `Notenspalte${closed ? ', abgeschlossen' : ', noch offen'}: Zelle antippen und Note wählen. Nur Kinder mit Note werden gewertet. Leer heißt „nicht teilgenommen“ und zählt nicht, auch nicht als 6. Die Spalte wiegt so viel wie ${spaltenWert(c, el) === 1 ? 'eine Einzelstunde' : fmt(spaltenWert(c, el), 1).replace(',0', '') + ' Einzelstunden'} mit Stempel.` : !kindOf(c, el).neutral && closed ? 'Zählt. Nur Kinder mit Eintrag werden gewertet, alle anderen bleiben unberührt.' : closed ? 'Abgeschlossen: Diese Stunde zählt für die Noten.' : kindOf(c, el).neutral ?'Offen: Diese Stunde zählt noch nicht. Nach dem Durchsehen abschließen.' : 'Offen. Nur Kinder mit Eintrag werden hier gewertet, alle anderen bleiben unberührt.'}</span>
+    ${istNotenspalte(c, el) ? spaltenSpiegelHtml(c, el) : ''}
     ${sammelHtml(c, el)}
   </div>`;
 }
@@ -1445,7 +1459,7 @@ function renderMitarbeit(c){
   }).join('');
   const table = !c.students.length ? `<div class="empty">Noch keine Schüler im Kurs. Trage sie unter „Schüler“ ein.</div>`
     : !c.lessons.length ? `<div class="empty">Noch keine Stunden. Tippe auf „+ Stunde“ oder hinterlege in den Einstellungen deinen Stundenplan.</div>`
-    : `<table class="grid"><thead><tr><th class="sticky-col">Schüler/in</th>${head}<th class="sum">Mitarbeit${zt ? `<small class="zt">${zt}</small>` : ''}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    : `<table class="grid"><thead><tr><th class="sticky-col">Schüler/in</th>${head}<th class="sum">Mitarbeit${zt ? `<small class="zt">${zt}</small>` : ''}</th></tr></thead><tbody>${rows}</tbody>${nSpalten.size ? `<tfoot><tr><th class="sticky-col">Schnitt der Notenspalten</th>${c.lessons.map(l => nSpalten.has(l.id) ? `<td class="navg" data-navg="${l.id}" title="Spaltenkopf antippen für den Notenspiegel">${spaltenAvg(c, l)}</td>` : '<td></td>').join('')}<td></td></tr></tfoot>` : ''}</table>`;
   return `<section class="pane">
     <div class="toolbar">${stampBar()}${undoBar()}<div class="spacer"></div>${viewToggle()}${micButton()}${addBar(c)}</div>
     ${zeitraumBar(c, true)}
@@ -1607,7 +1621,12 @@ function renderAssess(c, key, singular, title){
   </section>`;
 }
 function assessSum(c, key, sid){ const r = schnitt(c, c[key], sid); return r.note == null ? '<span class="gnull">–</span>' : pill(r.note) + (r.k > 1 ? ` <span class="flag">${r.k}</span>` : ''); }
-function assessAvg(c, it){ const d = itemDist(c, it); return d.k ? `Ø ${fmt(d.avg)} <span class="flag">(${d.k})</span>` : '–'; }
+// Notenspiegel als kleines Raster: wie viele Einsen, Zweien … Sechsen (Tendenzen zählen zur ganzen Note)
+function spiegelMini(cnt){ return `<div class="mspiegel" title="Notenspiegel: 2+ und 2− zählen als 2">${[1,2,3,4,5,6].map(n => `<span class="${cnt[n] ? 'g' + n : ''}"><i>${n}</i><b>${cnt[n]}</b></span>`).join('')}</div>`; }
+function assessAvg(c, it){ const d = itemDist(c, it); return d.k ? `Ø ${fmt(d.avg)} <span class="flag">(${d.k})</span>${spiegelMini(d.cnt)}` : '–'; }
+function spaltenAvg(c, l){ const d = spaltenDist(c, l); return d.k ? `Ø ${fmt(d.avg, 1)}` : '–'; }
+function spaltenSpiegelHtml(c, l){ const d = spaltenDist(c, l);
+  return `<div class="wide spaltenspiegel" data-nspiegel="${l.id}"><b>Notenspiegel:</b> ${d.k ? `Ø ${fmt(d.avg)} bei ${d.k} ${d.k === 1 ? 'Note' : 'Noten'}` : 'noch keine Noten'}${d.ohne ? ` · ${d.ohne} ohne Note` : ''}${d.fehlt ? ` · ${d.fehlt}× gefehlt` : ''}${spiegelMini(d.cnt)}</div>`; }
 function refreshAssessAll(c, key){
   for (const inp of $$('input.pts')) { const it = c[key].find(x => x.id === inp.dataset.tid); if (!it) continue; const g = einzelNote(c, it, inp.dataset.sid); const fl = parseResultText(inp.value).flags; const sp = inp.nextElementSibling; sp.textContent = fmt(g, 1) + (fl ? ' ' + fl : ''); sp.className = 'cellnote ' + gClass(g); }
   for (const st of c.students) { const rs = $(`td[data-asum="${st.id}"]`); if (rs) rs.innerHTML = assessSum(c, key, st.id); }
@@ -2130,6 +2149,8 @@ function applyMark(el, m, opts = {}){
   if (el.dataset.tile) { el.className = `tile m-${MARK_CLS[m]} ${hasReason ? 'hasreason' : ''}${m === 'F' ? ' absent' : ''}`; el.querySelector('.tm').textContent = MARK_LABEL[m]; el.querySelector('.tg').textContent = fmt(mitarbeit(sicht(c), sid).note, 1); }
   else { el.className = `cell m-${MARK_CLS[m]} ${hasReason ? 'hasreason' : ''}` + ['ausfall', 'offen', 'qstart', 'ncol'].filter(k => el.classList.contains(k)).map(k => ' ' + k).join(''); el.textContent = MARK_LABEL[m]; const sum = $(`td[data-sum="${sid}"]`); if (sum) sum.innerHTML = sumCell(c, sid); }
   sync.mark(c.id);
+  // Notenspalte: Schnitt unten in der Tabelle und Notenspiegel im Spaltenkasten sofort mitziehen
+  { const ln = c.lessons.find(x => x.id === lid); if (ln && istNotenspalte(c, ln)) { const av = $(`td[data-navg="${lid}"]`); if (av) av.innerHTML = spaltenAvg(c, ln); const sp = $(`[data-nspiegel="${lid}"]`); if (sp) sp.outerHTML = spaltenSpiegelHtml(c, ln); } }
   if (el.dataset.tile && state.review && (state.review.phase || 1) === 1) { const tg = el.querySelector('.tg'); if (tg) tg.textContent = m === 'F' ? 'fehlt' : 'da'; const ph = $('.reviewdock .phase span'); if (ph) { const n = c.students.filter(st => (c.marks[st.id] || {})[lid] === 'F').length; ph.textContent = `${n} ${n === 1 ? 'Kind fehlt' : 'Kinder fehlen'}`; } }
   if (m && m !== 'F' && state.reasonMode && !opts.noReason) showReasonPopover(el, sid, lid); else hidePopover();
 }
